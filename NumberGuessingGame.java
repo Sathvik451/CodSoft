@@ -9,7 +9,7 @@ public class NumberGuessingGame {
         int roundsPlayed = 0;
         int roundsWon = 0;
         boolean playAgain = true;
-        System.out.println("🎮 Welcome to the Number Guessing Game!");
+        System.out.println("Welcome to the Number Guessing Game!");
         System.out.println("I will pick a number between 1 and " + RANGE + ".");
         System.out.println("Your goal: Guess it within " + MAX_ATTEMPTS + " attempts.\n");
         while (playAgain) {
