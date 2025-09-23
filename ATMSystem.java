@@ -7,7 +7,7 @@ class BankAccount {
     public void deposit(double amount) {
         if (amount > 0) {
             balance += amount;
-            System.out.println("Successfully deposited: $" + amount);
+            System.out.printf("Successfully deposited: $%.2f%n", amount);
         } else {
             System.out.println("Invalid deposit amount.");
         }
@@ -15,14 +15,14 @@ class BankAccount {
     public void withdraw(double amount) {
         if (amount > 0 && amount <= balance) {
             balance -= amount;
-            System.out.println("Successfully withdrawn: $" + amount);
+            System.out.printf("Successfully withdrawn: $%.2f%n", amount);
         } else if (amount > balance) {
             System.out.println("Insufficient balance!");
         } else {
             System.out.println("Invalid withdrawal amount.");
         }
     }
-    public double getBalance() {
+   public double getBalance() {
         return balance;
     }
 }
@@ -31,55 +31,45 @@ class ATM {
     public ATM(BankAccount account) {
         this.account = account;
     }
-
     public void showMenu() {
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
         int choice;
-
+        System.out.println("Welcome to the ATM System!");
         do {
             System.out.println("\n===== ATM Menu =====");
-            System.out.println("1. Check Balance");
-            System.out.println("2. Deposit");
-            System.out.println("3. Withdraw");
-            System.out.println("4. Exit");
-            System.out.print("Choose an option: ");
-            
-            while (!sc.hasNextInt()) {
-                System.out.println("Please enter a valid option (1-4).");
-                sc.next(); 
+            System.out.println("1.  Check Balance");
+            System.out.println("2.  Deposit");
+            System.out.println("3.  Withdraw");
+            System.out.println("4.  Exit");
+            System.out.print("Choose an option (1–4): ");
+            while (!scanner.hasNextInt()) {
+                System.out.println("Please enter a valid option (1–4).");
+                scanner.next();
             }
-            choice = sc.nextInt();
-
+            choice = scanner.nextInt();
             switch (choice) {
-                case 1:
-                    System.out.println(" Current Balance: $" + account.getBalance());
-                    break;
-                case 2:
+                case 1 -> System.out.printf("Current Balance: $%.2f%n", account.getBalance());
+                case 2 -> {
                     System.out.print("Enter deposit amount: $");
-                    double depositAmount = sc.nextDouble();
+                    double depositAmount = scanner.nextDouble();
                     account.deposit(depositAmount);
-                    break;
-                case 3:
+                }
+                case 3 -> {
                     System.out.print("Enter withdrawal amount: $");
-                    double withdrawAmount = sc.nextDouble();
+                    double withdrawAmount = scanner.nextDouble();
                     account.withdraw(withdrawAmount);
-                    break;
-                case 4:
-                    System.out.println("Thank you for using the ATM!");
-                    break;
-                default:
-                    System.out.println("Invalid choice! Please try again.");
+                }
+                case 4 -> System.out.println("Thank you for using the ATM. Goodbye!");
+                default -> System.out.println("Invalid choice! Please try again.");
             }
         } while (choice != 4);
-
-        sc.close();
+        scanner.close();
     }
 }
 public class ATMSystem {
     public static void main(String[] args) {
-        BankAccount account = new BankAccount(1000); 
+        BankAccount account = new BankAccount(1000);
         ATM atm = new ATM(account);
         atm.showMenu();
     }
 }
-

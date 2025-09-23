@@ -1,26 +1,27 @@
 import java.util.Scanner;
 public class StudentResult {
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Student Result Calculator");
         System.out.print("Enter number of subjects: ");
-        int n = sc.nextInt();
-
-        int[] marks = new int[n];
-        int total = 0;
-
-        for (int i = 0; i < n; i++) {
-            System.out.print("Enter marks obtained in subject " + (i + 1) + " (out of 100): ");
-            marks[i] = sc.nextInt();
-
-            if (marks[i] < 0 || marks[i] > 100) {
-                System.out.println("Invalid marks! Please enter between 0 and 100.");
-                i--; 
-                continue;
+        int subjectsCount = scanner.nextInt();
+        int[] marks = new int[subjectsCount];
+        int totalMarks = 0;
+        for (int i = 0; i < subjectsCount; i++) {
+            while (true) {
+                System.out.print("Enter marks for Subject " + (i + 1) + " (0–100): ");
+                int mark = scanner.nextInt();
+                if (mark >= 0 && mark <= 100) {
+                    marks[i] = mark;
+                    totalMarks += mark;
+                    break; 
+                } else {
+                    System.out.println("Invalid input! Marks must be between 0 and 100. Try again.");
+                }
             }
-
-            total += marks[i];
         }
-        double average = (double) total / n;
+        double average = (double) totalMarks / subjectsCount;
         char grade;
         if (average >= 90) {
             grade = 'A';
@@ -33,10 +34,17 @@ public class StudentResult {
         } else {
             grade = 'F';
         }
-        System.out.println("\nResults:");
-        System.out.println("Total Marks = " + total + "/" + (n * 100));
-        System.out.println("Average Percentage = " + average + "%");
-        System.out.println("Grade = " + grade);
-        sc.close();
+        System.out.println("\nStudent Results");
+        System.out.println("Total Marks: " + totalMarks + " / " + (subjectsCount * 100));
+        System.out.printf("Average Percentage: %.2f%%\n", average);
+        System.out.println("Final Grade: " + grade);
+        switch (grade) {
+            case 'A' -> System.out.println("Excellent performance! Keep it up!");
+            case 'B' -> System.out.println("Good job! You can aim higher!");
+            case 'C' -> System.out.println("Fair effort. Work a little harder!");
+            case 'D' -> System.out.println("You passed, but improvement is needed!");
+            case 'F' -> System.out.println("Failed. Don’t give up, try again!");
+        }
+        scanner.close();
     }
 }
